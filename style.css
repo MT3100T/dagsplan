@@ -61,3 +61,19 @@ form label{display:grid;gap:6px;font-weight:650;margin-top:14px;font-size:.9rem;
 @media(max-width:760px){body{display:block}.sidebar{position:static;height:auto;gap:10px;padding:12px 16px;border:0;border-bottom:1px solid var(--line)}.brand{padding:0}.nav-title,.sidebar-footer{display:none}nav{display:flex;flex-wrap:wrap;gap:4px}nav button{width:auto;margin:0;padding:6px 8px;gap:5px}nav button span{font-size:1rem;width:auto}.top{min-height:61px}.content{padding-top:17px}.hero{padding:22px;min-height:165px}.hero-art{opacity:.56;transform:translateX(31%)}}
 @media(max-width:530px){.content,.top{padding-inline:13px}.panels{grid-template-columns:1fr}.side-panels{grid-template-columns:1fr 1fr;gap:8px}.card{padding:14px}.stats{gap:6px}.stat{flex-direction:column;align-items:flex-start;padding:9px;gap:6px}.stat-icon{width:34px;height:34px}.stat small{font-size:.875rem}.hero-art{opacity:.33}.task{gap:7px}}
 @media(max-width:355px){.side-panels{grid-template-columns:1fr}}
+
+.copyright-zero {
+  position: relative;
+  display: inline-block;
+}
+
+.copyright-zero::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: .49em;
+  border-top: .085em solid currentColor;
+  transform: translate(-50%, -50%) rotate(-55deg);
+  pointer-events: none;
+}
