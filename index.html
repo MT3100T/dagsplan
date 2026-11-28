@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="da">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f6f7f2">
+<meta name="description" content="Dagsplan giver dig overblik over dagens opgaver og kommende frister.">
+<title>Dagsplan · Min plan</title>
+<link rel="stylesheet" href="style.css">
+<script src="app.js" defer></script>
+</head>
+<body>
+<aside class="sidebar">
+  <div class="brand"><span class="brand-icon" aria-hidden="true">✓</span>Dagsplan<span class="brand-dot">.</span></div>
+  <nav aria-label="Opgavevisninger">
+    <span class="nav-title">PLANLÆGNING</span>
+    <button data-view="overview" aria-current="page"><span aria-hidden="true">▦</span> Overblik</button>
+    <button data-view="today"><span aria-hidden="true">◷</span> I dag</button>
+    <button data-view="upcoming"><span aria-hidden="true">▤</span> Kommende</button>
+    <button data-view="all"><span aria-hidden="true">☷</span> Alle opgaver</button>
+  </nav>
+  <div class="sidebar-footer"><span aria-hidden="true">✓</span> <div>Min plan<small>Personligt arbejdsrum</small></div></div>
+</aside>
+<main>
+  <header class="top"><span>Mit arbejdsrum <b aria-hidden="true">/</b> <strong id="breadcrumb">Overblik</strong></span><button class="primary" id="new">＋ Ny opgave</button></header>
+  <div class="content">
+    <section class="hero">
+      <div class="hero-art" aria-hidden="true"><i></i><i></i><i></i><i></i><span>✓</span></div>
+      <div class="hero-copy"><p class="eyebrow" id="today-label"></p><h1>Min plan</h1><p>Få styr på det, der skal ordnes.</p></div>
+    </section>
+    <section class="stats" aria-label="Status">
+      <button class="stat" data-go="today"><span class="stat-icon lilac" aria-hidden="true">◷</span><span><small>Skal ordnes i dag</small><strong id="today-count">0</strong></span></button>
+      <button class="stat" data-go="upcoming"><span class="stat-icon yellow" aria-hidden="true">▤</span><span><small>Kommende</small><strong id="upcoming-count">0</strong></span></button>
+      <button class="stat" data-go="done"><span class="stat-icon green" aria-hidden="true">✓</span><span><small>Færdige</small><strong id="done-count">0</strong></span></button>
+    </section>
+    <div class="panels">
+      <section class="card tasks" aria-labelledby="list-title">
+        <div class="card-head"><div><h2 id="list-title">Mine opgaver</h2><p id="list-subtitle"></p></div></div>
+        <div class="filters" aria-label="Filtrér efter status">
+          <button data-filter="all" aria-pressed="true">Alle</button><button data-filter="open" aria-pressed="false">Åbne</button><button data-filter="done" aria-pressed="false">Færdige</button>
+        </div>
+        <ul id="tasks"></ul>
+        <p class="empty" id="empty" hidden></p>
+      </section>
+      <div class="side-panels">
+        <section class="card progress" aria-labelledby="progress-title">
+          <h2 id="progress-title">Din fremdrift</h2><p>Alle dine opgaver</p>
+          <div class="ring" id="ring"><strong id="percent">0 %</strong></div>
+          <p id="progress-caption"></p>
+        </section>
+        <section class="card deadlines" aria-labelledby="deadline-title">
+          <h2 id="deadline-title">Næste frister</h2><ul id="deadlines"></ul>
+          <p id="no-deadlines" hidden>Ingen kommende frister.</p>
+        </section>
+      </div>
+    </div>
+    <footer>
+      <p id="storage-note">Opgaver gemmes i denne browser.</p>
+      <p><strong>© MT3100T</strong></p>
+    </footer>
+  </div>
+</main>
+<dialog id="editor">
+  <form id="task-form">
+    <div class="dialog-head"><h2 id="editor-title">Ny opgave</h2><button type="button" id="close" class="icon-button" aria-label="Luk">×</button></div>
+    <label>Opgave<input name="title" required maxlength="120" placeholder="Hvad skal du ordne?"></label>
+    <div class="form-grid">
+      <label>Frist<input type="date" name="date"></label>
+      <label>Prioritet<select name="priority"><option value="normal">Normal</option><option value="high">Høj</option><option value="low">Lav</option></select></label>
+    </div>
+    <label>Kategori<select name="category"><option>Personligt</option><option>Arbejde</option><option>Praktisk</option><option>Andet</option></select></label>
+    <div class="form-actions"><button type="button" class="danger" id="delete" hidden>Slet opgave</button><button class="primary" type="submit">Gem opgave</button></div>
+  </form>
+</dialog>
+<div class="toast" id="toast" role="status" hidden><span id="toast-text"></span><button id="undo" type="button">Fortryd</button></div>
+</body>
+</html>
